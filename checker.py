@@ -1,10 +1,17 @@
 """Simple password strength checker (educational project)."""
 import math
 import string
+from pathlib import Path
 from getpass import getpass
 
 COMMON = {"123456", "password", "123456789", "qwerty", "azerty",
           "12345678", "111111", "admin", "welcome", "iloveyou"}
+
+
+LIST_FILE = Path(__file__).with_name("common.txt")
+if LIST_FILE.exists():
+    words = LIST_FILE.read_text(encoding="utf-8").splitlines()
+    COMMON.update(w.strip().lower() for w in words if w.strip())
 
 
 def check_password(password):
