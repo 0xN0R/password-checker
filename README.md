@@ -3,7 +3,7 @@
 A small command-line tool that estimates how strong a password is.
 
 ## Features
-- Detects a few very common passwords
+- Detects common passwords, including a custom list in `common.txt`
 - Checks length and character variety
 - Gives tips to improve the password
 - Hides input and does not store it
